@@ -21,4 +21,4 @@ Los tags van sin prefijo: `m02`, `m03`, …, `m09` y `m10-final`.
 
 ## Versión 3
 
-Esta es la versión m02
+Esta es la versión m03
