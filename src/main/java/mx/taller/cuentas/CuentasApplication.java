@@ -1,13 +1,13 @@
-package mx.taller.cuentas_api;
+package mx.taller.cuentas;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class CuentasApiApplication {
+public class CuentasApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(CuentasApiApplication.class, args);
+		SpringApplication.run(CuentasApplication.class, args);
 	}
 
 }

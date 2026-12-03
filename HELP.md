@@ -1,8 +1,3 @@
-# Read Me First
-The following was discovered as part of building this project:
-
-* The original package name 'mx.taller.cuentas-api' is invalid and this project uses 'mx.taller.cuentas_api' instead.
-
 # Getting Started
 
 ### Reference Documentation
@@ -11,8 +6,8 @@ For further reference, please consider the following sections:
 * [Official Apache Maven documentation](https://maven.apache.org/guides/index.html)
 * [Spring Boot Maven Plugin Reference Guide](https://docs.spring.io/spring-boot/4.2.0/maven-plugin)
 * [Create an OCI image](https://docs.spring.io/spring-boot/4.2.0/maven-plugin/build-image.html)
-* [Spring Data JPA](https://docs.spring.io/spring-boot/4.2.0/reference/data/sql.html#data.sql.jpa-and-spring-data)
 * [Jersey](https://docs.spring.io/spring-boot/4.2.0/reference/web/servlet.html#web.servlet.jersey)
+* [Spring Data JPA](https://docs.spring.io/spring-boot/4.2.0/reference/data/sql.html#data.sql.jpa-and-spring-data)
 * [Spring Security](https://docs.spring.io/spring-boot/4.2.0/reference/web/spring-security.html)
 
 ### Guides

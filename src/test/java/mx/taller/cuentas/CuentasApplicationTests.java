@@ -1,10 +1,10 @@
-package mx.taller.cuentas_api;
+package mx.taller.cuentas;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class CuentasApiApplicationTests {
+class CuentasApplicationTests {
 
 	@Test
 	void contextLoads() {
