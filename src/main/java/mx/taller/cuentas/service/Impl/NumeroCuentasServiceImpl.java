@@ -9,7 +9,7 @@ import mx.taller.cuentas.service.NumeroCuentaService;
 public class NumeroCuentasServiceImpl implements NumeroCuentaService{
 
 
-    private final AtomicLong contador=new AtomicLong(1_0000_000_000L);
+    private final AtomicLong contador=new AtomicLong(1_000_000_000L);
 
 
     @Override 
