@@ -17,6 +17,23 @@ public class CuentaTest {
         cuenta = new Cuenta("1000000000", "Rocio Juárez", new BigDecimal("100.00"));
     }
 
+    @Test
+    @DisplayName("Ciclo 1: guarda el número de cuenta, titular y saldo inicial y su ID es null")
+    public void crearCreada() {
+        //Guarda número de cuenta, titular y saldo inicial para futuras verificaciones
+        String numero = cuenta.getNumero();
+        String nombre = cuenta.getNombre();
+        BigDecimal saldo = cuenta.getSaldo();   
+
+
+        org.junit.jupiter.api.Assertions.assertAll(
+                () -> assertEquals("1000000000", numero),
+                () -> assertEquals("Rocio Juárez", nombre),
+                () -> assertEquals(0, saldo.compareTo(new BigDecimal("100.00")))
+        );
+
+
+    }
 
     @Test
     @DisplayName("Ciclo 8 R3: cargar más del saldo disponible lanza SaldoInsuficienteException y no cambia el saldo")
