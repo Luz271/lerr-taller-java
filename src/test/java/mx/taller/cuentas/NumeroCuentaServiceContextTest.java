@@ -1,5 +1,5 @@
 // Paquete donde vive esta prueba de contexto (un nivel arriba de Impl)
-package mx.taller.cuentas.service;
+package mx.taller.cuentas;
 
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -9,8 +9,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-// Importamos la implementación concreta solo para comprobar el tipo de instancia
-import mx.taller.cuentas.service.Impl.NumeroCuentasServiceImpl;
+import mx.taller.cuentas.service.NumeroCuentaService;
+import mx.taller.cuentas.service.impl.NumeroCuentasServiceImpl;
 
 // @SpringBootTest levanta el contexto completo de Spring Boot antes de correr las pruebas
 @SpringBootTest
