@@ -1,7 +1,8 @@
-package mx.taller.cuentas.service.Impl;
+package mx.taller.cuentas.service.impl;
 
 import java.util.concurrent.atomic.AtomicLong;
 import org.springframework.stereotype.Service;
+
 import mx.taller.cuentas.service.NumeroCuentaService;
 
 

@@ -1,5 +1,5 @@
 // Mismo paquete que NumeroCuentasServiceImpl para probarlo directamente
-package mx.taller.cuentas.service.Impl;
+package mx.taller.cuentas.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;

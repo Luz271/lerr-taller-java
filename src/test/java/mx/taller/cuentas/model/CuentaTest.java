@@ -3,6 +3,9 @@ package mx.taller.cuentas.model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import mx.taller.cuentas.exception.DatoInvalidoException;
+import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException; // Corregido: exception
 import java.math.BigDecimal;
 
@@ -14,9 +17,9 @@ public class CuentaTest {
 
     @BeforeEach
     public void preparar() {
-        cuenta = new Cuenta("1000000000", "Rocio Juárez", new BigDecimal("100.00"));
+        cuenta = new Cuenta("1000000000", "Rocio Juárez");
     }
-
+//test 1
     @Test
     @DisplayName("Ciclo 1: guarda el número de cuenta, titular y saldo inicial y su ID es null")
     public void crearCreada() {
@@ -29,20 +32,52 @@ public class CuentaTest {
         org.junit.jupiter.api.Assertions.assertAll(
                 () -> assertEquals("1000000000", numero),
                 () -> assertEquals("Rocio Juárez", nombre),
-                () -> assertEquals(0, saldo.compareTo(new BigDecimal("100.00")))
+                () -> assertEquals(0, saldo.compareTo(BigDecimal.ZERO))
         );
 
-
+    }
+    //test 2
+        @Test 
+    @DisplayName("Ciclo 2:Titular vacio o nullo para dato invalido")
+    //Verifica cunado el titular es vacío o nulo
+    public void titularVacioNull() {
+        assertThrows(
+                DatoInvalidoException.class,
+                () -> new Cuenta("1000000000", "  ")
+        );
+        assertThrows(
+                DatoInvalidoException.class,
+                () -> new Cuenta("1000000000", null)
+        );
     }
 
-    @Test
+    //test 3
+    @Test 
+    @DisplayName("Ciclo 3: El saldo inical negativo lanza MontoInvalidoException")
+    public void saldoInicialNegativo() {
+        assertThrows(
+                MontoInvalidoException.class,
+                () -> new Cuenta("1000000000", "Rocio Juárez", new BigDecimal("-1"))
+        );
+        assertThrows(
+                MontoInvalidoException.class,
+                () -> new Cuenta("1000000000", "Rocio Juárez", null)
+        );
+    }
+
+
+
+
+
+    //test 8
+        @Test
     @DisplayName("Ciclo 8 R3: cargar más del saldo disponible lanza SaldoInsuficienteException y no cambia el saldo")
     public void cargarMasQueElSaldoEsInsuficiente() {
         assertThrows(SaldoInsuficienteException.class, () -> {
-            cuenta.cargar(new BigDecimal("100.01"));
+            cuenta.cargar(new BigDecimal("0.01"));
         });
 
-        // Se verifica AFUERA que el saldo siguió intacto en 100.00
-        assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()));
+        // Se verifica AFUERA que el saldo siguió intacto en 0
+        assertEquals(0, BigDecimal.ZERO.compareTo(cuenta.getSaldo()));
     }
 }
