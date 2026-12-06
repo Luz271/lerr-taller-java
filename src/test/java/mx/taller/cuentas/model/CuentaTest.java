@@ -170,4 +170,16 @@ public class CuentaTest {
         });
         assertSaldo("0", cuenta);
     }
+
+    //test 13
+    @Test
+    @DisplayName("Ciclo 13: Una cuenta bloqueada no acepta cargos y el saldo no cambia")
+    public void cuentaBloqueadaNoAceptaCargos() {
+        cuenta.abonar(new BigDecimal("200.00"));
+        cuenta.bloquear();
+        assertThrows(CuentaBloqueadaException.class, () -> {
+            cuenta.cargar(new BigDecimal("50.00"));
+        });
+        assertSaldo("200.00", cuenta);
+    }
 }

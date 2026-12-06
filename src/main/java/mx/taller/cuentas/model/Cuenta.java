@@ -56,28 +56,24 @@ public void abonar(BigDecimal monto) {
     this.saldo = this.saldo.add(monto);
 }
 
-    // Ciclo 6, 7 y 8: Cargar monto a la cuenta
+// Ciclo 6, 7, 8 y 13: Cargar monto a la cuenta
     public void cargar(BigDecimal monto) {
-        validarMontoPositivo(monto);
+        if (this.estatus == EstatusCuenta.BLOQUEADA) {
+            throw new CuentaBloqueadaException("La cuenta está bloqueada");
+        }
+        MontoUtil.validarPositivo(monto);
         if (saldo.compareTo(monto) < 0) {
             throw new SaldoInsuficienteException("El saldo es insuficiente");
         }
         saldo = saldo.subtract(monto);
     }
 
-    // Refactor Ciclo 7: Validación reutilizable para abonar y cargar
-    private void validarMontoPositivo(BigDecimal monto) {
-        if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new MontoInvalidoException("El monto debe ser mayor a cero");
-        }
-        MontoUtil.validarPositivo(monto);
-    }
-     //ciclo 10: Método para bloquear la cuenta
+    // Ciclo 10
     public void bloquear() {
         this.estatus = EstatusCuenta.BLOQUEADA;
     }
-    
-    //ciclo 11: Método para desbloquear la cuenta
+
+    // Ciclo 11
     public void desbloquear() {
         this.estatus = EstatusCuenta.ACTIVA;
     }
