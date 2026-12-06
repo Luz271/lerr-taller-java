@@ -75,7 +75,25 @@ public class CuentaTest {
         Cuenta cuentaConSaldo = new Cuenta("1000000000", "Rocio Juárez", new BigDecimal("100.00"));
         cuentaConSaldo.abonar(new BigDecimal("50.00"));
         assertSaldo("150.00", cuentaConSaldo);  
-}
+    }
+
+    //test 5
+    @Test 
+    @DisplayName("Ciclo 5: Validación del monto a abonar")
+   public void validarMontoAbonado() {
+        assertThrows(MontoInvalidoException.class, () -> {
+            cuenta.abonar(new BigDecimal("-1"));
+        });
+        assertThrows(MontoInvalidoException.class, () -> {
+            cuenta.abonar(BigDecimal.ZERO);
+        });
+        assertThrows(MontoInvalidoException.class, () -> {
+            cuenta.abonar(null);
+        });
+
+        assertSaldo("0", cuenta);
+    }
+
     //test 8
         @Test
     @DisplayName("Ciclo 8 R3: cargar más del saldo disponible lanza SaldoInsuficienteException y no cambia el saldo")
@@ -87,9 +105,6 @@ public class CuentaTest {
         // Se verifica AFUERA que el saldo siguió intacto en 0
         assertEquals(0, BigDecimal.ZERO.compareTo(cuenta.getSaldo()));
     }
-
-
-
-
+     
     
 }

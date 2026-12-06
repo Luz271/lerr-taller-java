@@ -48,9 +48,14 @@ public class Cuenta {
     }
 //Ciclo 4: Abonar monto a la cuenta
     public void abonar(BigDecimal monto){
-        this.saldo = this.saldo.add(monto); //Se usa el add para sumar el monto al saldo actual
+        //Ciclo 5: Validación del monto en abonar
+     if(monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
+        throw new MontoInvalidoException("El monto a abonar debe ser mayor a cero");
     }
+        this.saldo = this.saldo.add(monto); //Se usa el add para sumar el monto al saldo actual
+ }
 
+   
 
 
 
