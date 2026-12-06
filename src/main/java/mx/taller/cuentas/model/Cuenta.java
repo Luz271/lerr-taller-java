@@ -15,6 +15,7 @@ public class Cuenta {
     private String nombre;
     private BigDecimal saldo;
     private BigDecimal saldoInicial;
+    private BigDecimal abonar;
 
 
 
@@ -42,11 +43,13 @@ public class Cuenta {
        if(saldoInicial == null ||saldoInicial.compareTo(BigDecimal.ZERO) < 0){
         throw new MontoInvalidoException("El Saldo Inical es negativo ");
        }
-    
+       this.saldo = saldoInicial;
     
     }
-
-
+//Ciclo 4: Abonar monto a la cuenta
+    public void abonar(BigDecimal monto){
+        this.saldo = this.saldo.add(monto); //Se usa el add para sumar el monto al saldo actual
+    }
 
 
 

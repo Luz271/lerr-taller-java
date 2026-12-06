@@ -65,10 +65,17 @@ public class CuentaTest {
         );
     }
 
-
-
-
-
+    //ciclo 4
+    private void assertSaldo(String esperado, Cuenta cuenta) {
+        assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal(esperado)));
+    }
+    @Test 
+    @DisplayName("Ciclo 4: Abonar 50.00")
+     public void abonar() {
+        Cuenta cuentaConSaldo = new Cuenta("1000000000", "Rocio Juárez", new BigDecimal("100.00"));
+        cuentaConSaldo.abonar(new BigDecimal("50.00"));
+        assertSaldo("150.00", cuentaConSaldo);  
+}
     //test 8
         @Test
     @DisplayName("Ciclo 8 R3: cargar más del saldo disponible lanza SaldoInsuficienteException y no cambia el saldo")
@@ -80,4 +87,9 @@ public class CuentaTest {
         // Se verifica AFUERA que el saldo siguió intacto en 0
         assertEquals(0, BigDecimal.ZERO.compareTo(cuenta.getSaldo()));
     }
+
+
+
+
+    
 }
