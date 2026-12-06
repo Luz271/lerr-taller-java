@@ -64,6 +64,7 @@ public class Cuenta {
         if (saldo.compareTo(monto) < 0) {
             throw new SaldoInsuficienteException("El saldo es insuficiente");
         }
+    //ciclo 6
         saldo = saldo.subtract(monto);
     }
 

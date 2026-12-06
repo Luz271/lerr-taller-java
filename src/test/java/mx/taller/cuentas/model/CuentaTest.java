@@ -94,6 +94,15 @@ public class CuentaTest {
         assertSaldo("0", cuenta);
     }
 
+    //test 6
+    @Test 
+    @DisplayName("Ciclo 6: Cargar 30 y dejarlo en 70")
+    public void cargarMonto() {
+        Cuenta cargarCuenta = new Cuenta("1000000000", "Rocio Juárez", new BigDecimal("100.00"));
+        cargarCuenta.cargar(new BigDecimal("30.00"));
+        assertSaldo("70.00", cargarCuenta);
+    }
+
     //test 8
         @Test
     @DisplayName("Ciclo 8 R3: cargar más del saldo disponible lanza SaldoInsuficienteException y no cambia el saldo")
