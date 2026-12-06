@@ -70,8 +70,13 @@ public class Cuenta {
         }
         MontoUtil.validarPositivo(monto);
     }
-     //ciclo 10
+     //ciclo 10: Método para bloquear la cuenta
     public void bloquear() {
         this.estatus = EstatusCuenta.BLOQUEADA;
+    }
+    
+    //ciclo 11: Método para desbloquear la cuenta
+    public void desbloquear() {
+        this.estatus = EstatusCuenta.ACTIVA;
     }
 }

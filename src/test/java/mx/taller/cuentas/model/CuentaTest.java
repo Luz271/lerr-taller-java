@@ -149,5 +149,13 @@ public class CuentaTest {
         cuenta.bloquear();
         assertEquals(EstatusCuenta.BLOQUEADA, cuenta.getEstatus());
     }
-
+    
+//test 11
+    @Test
+    @DisplayName("Ciclo 11: desbloquear la cuenta")
+    public void desbloquearCuenta() {
+        cuenta.bloquear();
+        cuenta.desbloquear();
+        assertEquals(EstatusCuenta.ACTIVA, cuenta.getEstatus());
+    }
 }
