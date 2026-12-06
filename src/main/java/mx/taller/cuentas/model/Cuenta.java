@@ -8,7 +8,7 @@ import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.util.MontoUtil;
-
+import mx.taller.cuentas.exception.CuentaBloqueadaException;
 
 @Getter
 public class Cuenta {
@@ -47,12 +47,14 @@ public class Cuenta {
         this.estatus = EstatusCuenta.ACTIVA;
     }
 
-    // Ciclo 4 y 5: Abonar monto a la cuenta
-    public void abonar(BigDecimal monto) {
-        validarMontoPositivo(monto);
-        this.saldo = this.saldo.add(monto);
-        MontoUtil.validarPositivo(monto);
+  // Ciclo 4, 5 y 12: Abonar monto a la cuenta
+public void abonar(BigDecimal monto) {
+    if (this.estatus == EstatusCuenta.BLOQUEADA) {
+        throw new CuentaBloqueadaException("La cuenta está bloqueada");
     }
+    MontoUtil.validarPositivo(monto);
+    this.saldo = this.saldo.add(monto);
+}
 
     // Ciclo 6, 7 y 8: Cargar monto a la cuenta
     public void cargar(BigDecimal monto) {
