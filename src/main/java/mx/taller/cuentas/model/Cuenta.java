@@ -6,6 +6,7 @@ import lombok.Setter;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
+import mx.taller.cuentas.util.MontoUtil;
 
 @Getter
 public class Cuenta {
@@ -45,6 +46,7 @@ public class Cuenta {
     public void abonar(BigDecimal monto) {
         validarMontoPositivo(monto);
         this.saldo = this.saldo.add(monto);
+        MontoUtil.validarPositivo(monto);
     }
 
     // Ciclo 6, 7 y 8: Cargar monto a la cuenta
@@ -61,5 +63,6 @@ public class Cuenta {
         if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
             throw new MontoInvalidoException("El monto debe ser mayor a cero");
         }
+        MontoUtil.validarPositivo(monto);
     }
 }
