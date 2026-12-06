@@ -1,4 +1,5 @@
 package mx.taller.cuentas.model;
+
 import java.math.BigDecimal;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,25 +10,19 @@ import mx.taller.cuentas.exception.MontoInvalidoException;
 @Getter
 public class Cuenta {
     @Setter
-
     private Long id;
     private String numero;
     private String nombre;
     private BigDecimal saldo;
-    private BigDecimal saldoInicial;
-    private BigDecimal abonar;
 
-
-
-    //Ciclo 1: crea una cuenta con número, titular y saldo inicial en cero
+    // Ciclo 1: crea una cuenta con número, titular y saldo inicial en cero
     public Cuenta(String numero, String nombre) {
         this.numero = numero;
         crearTitular(nombre);
         this.saldo = BigDecimal.ZERO;
     }
 
-
-//Ciclo 2: Crear titular si es null o vacío 
+    // Ciclo 2: Crear titular si es null o vacío 
     public void crearTitular(String nombre) {
         if (nombre == null || nombre.trim().isEmpty()) {
             throw new DatoInvalidoException("El titular no puede ser vacío o nulo");
@@ -35,42 +30,36 @@ public class Cuenta {
         this.nombre = nombre;
     }
 
-//Ciclo 3: Saldo Inicial Negativo
-     public Cuenta(String numero, String nombre, BigDecimal saldoInicial) {
-       this.numero = numero;
-       crearTitular(nombre);
+    // Ciclo 3: Saldo Inicial Negativo
+    public Cuenta(String numero, String nombre, BigDecimal saldoInicial) {
+        this.numero = numero;
+        crearTitular(nombre);
 
-       if(saldoInicial == null ||saldoInicial.compareTo(BigDecimal.ZERO) < 0){
-        throw new MontoInvalidoException("El Saldo Inical es negativo ");
-       }
-       this.saldo = saldoInicial;
-    
+        if (saldoInicial == null || saldoInicial.compareTo(BigDecimal.ZERO) < 0) {
+            throw new MontoInvalidoException("El Saldo Inicial es negativo ");
+        }
+        this.saldo = saldoInicial;
     }
-//Ciclo 4: Abonar monto a la cuenta
-    public void abonar(BigDecimal monto){
-        //Ciclo 5: Validación del monto en abonar
-     if(monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
-        throw new MontoInvalidoException("El monto a abonar debe ser mayor a cero");
+
+    // Ciclo 4 y 5: Abonar monto a la cuenta
+    public void abonar(BigDecimal monto) {
+        validarMontoPositivo(monto);
+        this.saldo = this.saldo.add(monto);
     }
-        this.saldo = this.saldo.add(monto); //Se usa el add para sumar el monto al saldo actual
- }
 
-   
-
-
-
-    //Ciclo 8 R3: saldo insuficiente
+    // Ciclo 6, 7 y 8: Cargar monto a la cuenta
     public void cargar(BigDecimal monto) {
+        validarMontoPositivo(monto);
         if (saldo.compareTo(monto) < 0) {
             throw new SaldoInsuficienteException("El saldo es insuficiente");
         }
-    //ciclo 6
         saldo = saldo.subtract(monto);
     }
 
-
-    
-
-
+    // Refactor Ciclo 7: Validación reutilizable para abonar y cargar
+    private void validarMontoPositivo(BigDecimal monto) {
+        if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new MontoInvalidoException("El monto debe ser mayor a cero");
+        }
+    }
 }
-

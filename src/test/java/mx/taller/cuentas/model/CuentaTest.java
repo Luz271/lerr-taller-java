@@ -103,6 +103,23 @@ public class CuentaTest {
         assertSaldo("70.00", cargarCuenta);
     }
 
+ //test 7
+    @Test
+    @DisplayName("Ciclo 7: Validación del monto en cargar")
+    public void validarMontoCargar() {
+        assertThrows(MontoInvalidoException.class, () -> {
+            cuenta.cargar(new BigDecimal("-1"));
+        });
+        assertThrows(MontoInvalidoException.class, () -> {
+            cuenta.cargar(BigDecimal.ZERO);
+        });
+        assertThrows(MontoInvalidoException.class, () -> {
+            cuenta.cargar(null);
+        });
+
+        assertSaldo("0", cuenta);
+    }
+    
     //test 8
         @Test
     @DisplayName("Ciclo 8 R3: cargar más del saldo disponible lanza SaldoInsuficienteException y no cambia el saldo")
