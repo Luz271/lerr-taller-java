@@ -1,5 +1,6 @@
 package mx.taller.cuentas.model;
 
+import mx.taller.cuentas.enums.EstatusCuenta;
 import java.math.BigDecimal;
 import lombok.Getter;
 import lombok.Setter;
@@ -8,6 +9,7 @@ import mx.taller.cuentas.exception.DatoInvalidoException;
 import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.util.MontoUtil;
 
+
 @Getter
 public class Cuenta {
     @Setter
@@ -15,12 +17,14 @@ public class Cuenta {
     private String numero;
     private String nombre;
     private BigDecimal saldo;
+    private EstatusCuenta estatus;
 
     // Ciclo 1: crea una cuenta con número, titular y saldo inicial en cero
     public Cuenta(String numero, String nombre) {
         this.numero = numero;
         crearTitular(nombre);
         this.saldo = BigDecimal.ZERO;
+        this.estatus = EstatusCuenta.ACTIVA;//ciclo 9
     }
 
     // Ciclo 2: Crear titular si es null o vacío 
@@ -40,6 +44,7 @@ public class Cuenta {
             throw new MontoInvalidoException("El Saldo Inicial es negativo ");
         }
         this.saldo = saldoInicial;
+        this.estatus = EstatusCuenta.ACTIVA;
     }
 
     // Ciclo 4 y 5: Abonar monto a la cuenta
@@ -56,6 +61,10 @@ public class Cuenta {
             throw new SaldoInsuficienteException("El saldo es insuficiente");
         }
         saldo = saldo.subtract(monto);
+    }
+    //ciclo 10
+    public void bloquear() {
+        this.estatus = EstatusCuenta.BLOQUEADA;
     }
 
     // Refactor Ciclo 7: Validación reutilizable para abonar y cargar
