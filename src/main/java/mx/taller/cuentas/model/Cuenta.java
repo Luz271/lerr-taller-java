@@ -62,10 +62,6 @@ public class Cuenta {
         }
         saldo = saldo.subtract(monto);
     }
-    //ciclo 10
-    public void bloquear() {
-        this.estatus = EstatusCuenta.BLOQUEADA;
-    }
 
     // Refactor Ciclo 7: Validación reutilizable para abonar y cargar
     private void validarMontoPositivo(BigDecimal monto) {
@@ -73,5 +69,9 @@ public class Cuenta {
             throw new MontoInvalidoException("El monto debe ser mayor a cero");
         }
         MontoUtil.validarPositivo(monto);
+    }
+     //ciclo 10
+    public void bloquear() {
+        this.estatus = EstatusCuenta.BLOQUEADA;
     }
 }

@@ -142,6 +142,12 @@ public class CuentaTest {
         Cuenta cuentaConSaldo = new Cuenta("1000000000", "Rocio Juárez", new BigDecimal("100.00"));
         assertEquals(EstatusCuenta.ACTIVA, cuentaConSaldo.getEstatus());
     }
-
+//test 10
+    @Test
+    @DisplayName("Ciclo 10: Cuenta BLOQUEADA")
+    public void bloquearCuenta() {
+        cuenta.bloquear();
+        assertEquals(EstatusCuenta.BLOQUEADA, cuenta.getEstatus());
+    }
 
 }
