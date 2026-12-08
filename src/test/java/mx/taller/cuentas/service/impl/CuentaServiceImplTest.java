@@ -107,4 +107,19 @@ class CuentaServiceImplTest {
     verify(cuentaRepository, never()).save(any(Cuenta.class));
 }
 
+// Paso 6 - M06
+@Test
+@DisplayName("P6: actualizarTitular cambia el titular de la cuenta y la guarda")
+void actualizarTitularCambiaYGuarda() {
+    Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+    cuenta.setId(1L);
+    when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+    when(cuentaRepository.save(any(Cuenta.class))).thenAnswer(invocacion -> invocacion.getArgument(0));
+
+    Cuenta resultado = cuentaService.actualizarTitular(1L, "Ana María López");
+
+    assertEquals("Ana María López", resultado.getNombre());
+    verify(cuentaRepository).save(cuenta);
+    }
+    
 }
