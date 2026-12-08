@@ -11,6 +11,7 @@ import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException; // Corregido: exception
 import java.math.BigDecimal;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -189,5 +190,18 @@ public class CuentaTest {
         Cuenta cuenta = new Cuenta("1000000000", "Ana López");
         cuenta.actualizarTitular("Ana María López");
         assertEquals("Ana María López", cuenta.getNombre());
+    }
+  // Ciclo 15
+    @Test
+    @DisplayName("Ciclo 15: actualizarTitular con titular vacío o nulo lanza DatoInvalidoException y no cambia")
+    void actualizarTitularVacioONuloLanzaExcepcion() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López");
+
+    assertAll(
+        () -> assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular("")),
+        () -> assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular(null)),
+        () -> assertEquals("Ana López", cuenta.getNombre())
+    );
+    
     }
 }
