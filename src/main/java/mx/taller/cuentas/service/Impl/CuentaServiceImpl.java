@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import mx.taller.cuentas.exception.CuentaNoEncontradaException;
 import mx.taller.cuentas.model.Cuenta;
 import mx.taller.cuentas.repository.CuentaRepository;
 import mx.taller.cuentas.service.CuentaService;
@@ -27,10 +28,10 @@ public class CuentaServiceImpl implements CuentaService {
         return cuentaRepository.save(cuenta);
     }
 
-    @Override
+   @Override
     public Cuenta consultar(Long id) {
-        return cuentaRepository.findById(id).orElse(null);
-    }
+    return cuentaRepository.findById(id).orElseThrow(() -> new CuentaNoEncontradaException(id));
+}
 
     @Override
     public List<Cuenta> listar() {
