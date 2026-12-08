@@ -77,4 +77,9 @@ public void abonar(BigDecimal monto) {
     public void desbloquear() {
         this.estatus = EstatusCuenta.ACTIVA;
     }
+
+    // Ciclo 14: Actualizar titular
+public void actualizarTitular(String nombre) {
+    crearTitular(nombre);
+}
 }
