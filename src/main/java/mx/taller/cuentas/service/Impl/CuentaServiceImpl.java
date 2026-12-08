@@ -10,6 +10,7 @@ import mx.taller.cuentas.model.Cuenta;
 import mx.taller.cuentas.repository.CuentaRepository;
 import mx.taller.cuentas.service.CuentaService;
 import mx.taller.cuentas.service.NumeroCuentaService;
+import mx.taller.cuentas.exception.CuentaConSaldoException;
 
 @Service
 public class CuentaServiceImpl implements CuentaService {
@@ -45,9 +46,12 @@ public class CuentaServiceImpl implements CuentaService {
     return cuentaRepository.save(cuenta);
 }
 
-  @Override
+ @Override
     public void cerrar(Long id) {
-    cuentaRepository.findById(id).orElseThrow(() -> new CuentaNoEncontradaException(id));
-    cuentaRepository.deleteById(id);
-}
+        Cuenta cuenta = cuentaRepository.findById(id).orElseThrow(() -> new CuentaNoEncontradaException(id));
+        if (cuenta.getSaldo().compareTo(BigDecimal.ZERO) > 0) {
+            throw new CuentaConSaldoException("La cuenta tiene saldo positivo: " + cuenta.getSaldo());
+        }
+        cuentaRepository.deleteById(id);
+    }
 }
