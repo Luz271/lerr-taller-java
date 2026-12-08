@@ -9,6 +9,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.never;
+import static org.mockito.ArgumentMatchers.anyLong;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -121,5 +122,15 @@ void actualizarTitularCambiaYGuarda() {
     assertEquals("Ana María López", resultado.getNombre());
     verify(cuentaRepository).save(cuenta);
     }
-    
+
+    // Paso 7 - M06
+    @Test
+    @DisplayName("P7: cerrar de una cuenta inexistente lanza CuentaNoEncontradaException y no borra")
+    void cerrarCuentaInexistente() {
+    when(cuentaRepository.findById(99L)).thenReturn(Optional.empty());
+
+    assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.cerrar(99L));
+
+    verify(cuentaRepository, never()).deleteById(anyLong());
+}
 }
