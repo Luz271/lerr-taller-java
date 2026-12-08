@@ -182,4 +182,12 @@ public class CuentaTest {
         });
         assertSaldo("200.00", cuenta);
     }
+    // Ciclo 14
+    @Test
+    @DisplayName("Ciclo 14: actualizarTitular cambia el titular de la cuenta")
+    void actualizarTitularCambiaElTitular() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López");
+        cuenta.actualizarTitular("Ana María López");
+        assertEquals("Ana María López", cuenta.getNombre());
+    }
 }
