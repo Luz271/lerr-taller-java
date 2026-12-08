@@ -10,6 +10,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.never;
 import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.Mockito.doThrow;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -157,5 +158,15 @@ void actualizarTitularCambiaYGuarda() {
     verify(cuentaRepository, never()).deleteById(anyLong());
     }
 
-    
+    // Paso 10 - M06
+    @Test
+    @DisplayName("P10: si el repositorio falla al borrar, la excepción llega a quien llamó")
+    void cerrarPropagaFallaDelRepositorio() {
+    Cuenta cuenta = new Cuenta("1000000000", "Ana López", BigDecimal.ZERO);
+    cuenta.setId(1L);
+    when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+    doThrow(new IllegalStateException("Error al borrar")).when(cuentaRepository).deleteById(1L);
+    assertThrows(IllegalStateException.class, () -> cuentaService.cerrar(1L));
+}
+
 }
