@@ -8,6 +8,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.never;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -93,4 +94,17 @@ class CuentaServiceImplTest {
 
         assertEquals(2, resultado.size());
     }
+
+    // Paso 5 - M06
+    @Test
+    @DisplayName("P5: actualizarTitular de una cuenta inexistente lanza CuentaNoEncontradaException y no guarda")
+    void actualizarTitularCuentaInexistente() {
+    when(cuentaRepository.findById(99L)).thenReturn(Optional.empty());
+
+    assertThrows(CuentaNoEncontradaException.class,
+            () -> cuentaService.actualizarTitular(99L, "Ana María López"));
+
+    verify(cuentaRepository, never()).save(any(Cuenta.class));
+}
+
 }
