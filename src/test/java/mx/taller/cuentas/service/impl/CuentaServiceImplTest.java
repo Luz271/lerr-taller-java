@@ -132,5 +132,18 @@ void actualizarTitularCambiaYGuarda() {
     assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.cerrar(99L));
 
     verify(cuentaRepository, never()).deleteById(anyLong());
-}
+    }
+
+    // Paso 8 - M06
+    @Test
+    @DisplayName("P8: cerrar de una cuenta con saldo 0.00 la borra")
+    void cerrarCuentaConSaldoCeroLaBorra() {
+    Cuenta cuenta = new Cuenta("1000000000", "Ana López", BigDecimal.ZERO);
+    cuenta.setId(1L);
+    when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+    cuentaService.cerrar(1L);
+    verify(cuentaRepository).deleteById(1L);
+    }
+
+    
 }
