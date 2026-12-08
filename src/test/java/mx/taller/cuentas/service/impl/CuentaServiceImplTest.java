@@ -10,6 +10,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.DisplayName;
@@ -76,5 +77,20 @@ class CuentaServiceImplTest {
         when(cuentaRepository.findById(99L)).thenReturn(Optional.empty());
 
         assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.consultar(99L));
+    }
+
+    // Paso 4 - M06
+    @Test
+    @DisplayName("P4: listar devuelve las cuentas del repositorio")
+    public void listar() {
+        Cuenta c1 = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+        c1.setId(1L);
+        Cuenta c2 = new Cuenta("1000000001", "Luis Pérez", new BigDecimal("200.00"));
+        c2.setId(2L);
+        when(cuentaRepository.findAll()).thenReturn(List.of(c1, c2));
+
+        List<Cuenta> resultado = cuentaService.listar();
+
+        assertEquals(2, resultado.size());
     }
 }
