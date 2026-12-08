@@ -22,6 +22,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import mx.taller.cuentas.exception.CuentaConSaldoException;
 import mx.taller.cuentas.exception.CuentaNoEncontradaException;
 import mx.taller.cuentas.model.Cuenta;
 import mx.taller.cuentas.repository.CuentaRepository;
@@ -143,6 +144,17 @@ void actualizarTitularCambiaYGuarda() {
     when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
     cuentaService.cerrar(1L);
     verify(cuentaRepository).deleteById(1L);
+    }
+
+    // Paso 9 - M06
+    @Test
+    @DisplayName("P9: cerrar de una cuenta con saldo positivo lanza CuentaConSaldoException y no borra")
+    void cerrarCuentaConSaldoLanzaExcepcion() {
+    Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+    cuenta.setId(1L);
+    when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+    assertThrows(CuentaConSaldoException.class, () -> cuentaService.cerrar(1L));
+    verify(cuentaRepository, never()).deleteById(anyLong());
     }
 
     
