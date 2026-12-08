@@ -2,9 +2,12 @@ package mx.taller.cuentas.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+
 
 import java.math.BigDecimal;
 
@@ -31,6 +34,7 @@ class CuentaServiceImplTest {
     @InjectMocks
     private CuentaServiceImpl cuentaService;
 
+    //Paso 1 - M06
     @Test
     @DisplayName("P1: abrir solicita número, crea la cuenta y la guarda")
     void abrirCreaYGuardaCuenta() {
@@ -48,7 +52,18 @@ class CuentaServiceImplTest {
             () -> assertEquals("1000000000", resultado.getNumero()),
             () -> assertEquals("Ana López", resultado.getNombre())
         );
-        verify(numeroCuentaService).siguiente();
+        verify(numeroCuentaService, times(1)).siguiente();
         verify(cuentaRepository).save(any(Cuenta.class));
     }
+
+    //Paso 2 - M06
+        @Test 
+        @DisplayName("P2: devuelve la cuenta que da findById ")
+        public void consultar(){
+            Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+            cuenta.setId(1L);
+            when(cuentaRepository.findById(1L)).thenReturn(java.util.Optional.of(cuenta));
+            Cuenta resultado = cuentaService.consultar(1L);
+            assertSame(cuenta, resultado);
+        }
 }

@@ -13,7 +13,7 @@ import mx.taller.cuentas.exception.CuentaBloqueadaException;
 @Getter
 public class Cuenta {
     @Setter
-    private Long id;
+    private Long Id;
     private String numero;
     private String nombre;
     private BigDecimal saldo;
