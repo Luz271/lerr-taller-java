@@ -7,12 +7,12 @@ import org.springframework.security.web.SecurityFilterChain;
 import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
-public class SecurityConfig {
+public class SecurityConfig  {
    
     @Bean 
-    public SecurityFilterChain configSecurity(HttpSecurity http){
+    public SecurityFilterChain configSecurity(HttpSecurity http) throws Exception{
         http
-        .csrf(csrf -> csrf.disable())
+        .csrf(csrf -> csrf.disable()) // desactiva CSRF para permitir POST, PUT y DELETE (201/200/400)
         .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
         .httpBasic(withDefaults());
 
