@@ -7,12 +7,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import mx.taller.cuentas.model.Cuenta;
 
-/**
- * Material base del módulo 6. Las cuatro firmas son las mismas que tendrá
- * JpaRepository en el módulo 9: así las pruebas del servicio no cambian.
- */
-public interface CuentaRepository extends JpaRepository<Cuenta, Long>{
-List<Cuenta> findByNombreContainingIgnoreCase(String nombre);
+public interface CuentaRepository extends JpaRepository<Cuenta, Long> {
 
-List<Cuenta> findByTitularContainingIgnoreCase(String titular);
+    Optional<Cuenta> findByNumero(String numero);
+
+    List<Cuenta> findByNombreContainingIgnoreCase(String nombre);
+
+    List<Cuenta> findByTitularContainingIgnoreCase(String titular);
 }
