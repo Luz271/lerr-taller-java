@@ -27,7 +27,8 @@ public class SucursalServiceImpl implements SucursalService {
 
     @Override
     public Sucursal crear(String clave, String nombre, String ciudad) {
-        return null;
+        Sucursal nueva = new Sucursal(clave, nombre, ciudad);
+        return sucursalRepository.save(nueva);
     }
 
     @Override
