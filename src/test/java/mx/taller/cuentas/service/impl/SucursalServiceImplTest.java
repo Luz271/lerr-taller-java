@@ -6,6 +6,7 @@ import static org.mockito.Mockito.*;
 
 import java.util.Optional;
 import mx.taller.cuentas.exception.ClaveDuplicadaException;
+import mx.taller.cuentas.exception.SucursalNoEncontradaException;
 import mx.taller.cuentas.model.Sucursal;
 import mx.taller.cuentas.repository.SucursalRepository;
 import org.junit.jupiter.api.Test;
@@ -65,5 +66,14 @@ class SucursalServiceImplTest {
         assertNotNull(encontrada);
         assertEquals(1L, encontrada.getId());
         assertEquals("SUC-001", encontrada.getClave());
+    }
+
+    @Test
+    void buscarPorIdNoEncontradoLanzaExcepcion() {
+        when(sucursalRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(SucursalNoEncontradaException.class, () ->
+            sucursalService.buscarPorId(99L)
+        );
     }
 }
