@@ -25,6 +25,7 @@ class SucursalServiceImplTest {
 
     @Test
     void crearCorrecto() {
+        when(sucursalRepository.findByClave("SUC-001")).thenReturn(Optional.empty());
         when(sucursalRepository.save(any(Sucursal.class))).thenAnswer(inv -> {
             Sucursal s = inv.getArgument(0);
             s.setId(1L);

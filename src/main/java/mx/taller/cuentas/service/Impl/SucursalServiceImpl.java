@@ -1,6 +1,7 @@
 package mx.taller.cuentas.service.impl;
 
 import java.util.List;
+import mx.taller.cuentas.exception.ClaveDuplicadaException;
 import mx.taller.cuentas.model.Sucursal;
 import mx.taller.cuentas.repository.SucursalRepository;
 import mx.taller.cuentas.service.SucursalService;
@@ -27,6 +28,9 @@ public class SucursalServiceImpl implements SucursalService {
 
     @Override
     public Sucursal crear(String clave, String nombre, String ciudad) {
+        if (sucursalRepository.findByClave(clave).isPresent()) {
+            throw new ClaveDuplicadaException("Ya existe una sucursal con la clave: " + clave);
+        }
         Sucursal nueva = new Sucursal(clave, nombre, ciudad);
         return sucursalRepository.save(nueva);
     }
