@@ -23,7 +23,7 @@ public class SucursalServiceImpl implements SucursalService {
 
     @Override
     public Sucursal buscarPorId(Long id) {
-        return null;
+        return sucursalRepository.findById(id).orElse(null);
     }
 
     @Override
