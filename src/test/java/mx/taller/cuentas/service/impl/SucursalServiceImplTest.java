@@ -53,4 +53,17 @@ class SucursalServiceImplTest {
 
         verify(sucursalRepository, never()).save(any());
     }
+
+    @Test
+    void buscarPorIdCorrecto() {
+        Sucursal sucursal = new Sucursal("SUC-001", "Centro", "CDMX");
+        sucursal.setId(1L);
+        when(sucursalRepository.findById(1L)).thenReturn(Optional.of(sucursal));
+
+        Sucursal encontrada = sucursalService.buscarPorId(1L);
+
+        assertNotNull(encontrada);
+        assertEquals(1L, encontrada.getId());
+        assertEquals("SUC-001", encontrada.getClave());
+    }
 }
