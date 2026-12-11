@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+import java.util.Optional;
+import mx.taller.cuentas.exception.ClaveDuplicadaException;
 import mx.taller.cuentas.model.Sucursal;
 import mx.taller.cuentas.repository.SucursalRepository;
 import org.junit.jupiter.api.Test;
@@ -37,5 +39,17 @@ class SucursalServiceImplTest {
         assertEquals("Centro", creada.getNombre());
         assertEquals("CDMX", creada.getCiudad());
         verify(sucursalRepository).save(any(Sucursal.class));
+    }
+
+    @Test
+    void crearConClaveRepetidaLanzaExcepcion() {
+        Sucursal existente = new Sucursal("SUC-001", "Centro", "CDMX");
+        when(sucursalRepository.findByClave("SUC-001")).thenReturn(Optional.of(existente));
+
+        assertThrows(ClaveDuplicadaException.class, () ->
+            sucursalService.crear("SUC-001", "Norte", "Monterrey")
+        );
+
+        verify(sucursalRepository, never()).save(any());
     }
 }
