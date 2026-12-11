@@ -2,6 +2,7 @@ package mx.taller.cuentas.service.impl;
 
 import java.util.List;
 import mx.taller.cuentas.exception.ClaveDuplicadaException;
+import mx.taller.cuentas.exception.SucursalNoEncontradaException;
 import mx.taller.cuentas.model.Sucursal;
 import mx.taller.cuentas.repository.SucursalRepository;
 import mx.taller.cuentas.service.SucursalService;
@@ -18,12 +19,13 @@ public class SucursalServiceImpl implements SucursalService {
 
     @Override
     public List<Sucursal> listar() {
-        return List.of();
+        return sucursalRepository.findAll();
     }
 
     @Override
     public Sucursal buscarPorId(Long id) {
-        return sucursalRepository.findById(id).orElse(null);
+        return sucursalRepository.findById(id)
+                .orElseThrow(() -> new SucursalNoEncontradaException("Sucursal no encontrada: " + id));
     }
 
     @Override
@@ -37,10 +39,15 @@ public class SucursalServiceImpl implements SucursalService {
 
     @Override
     public Sucursal actualizar(Long id, String nombre, String ciudad) {
-        return null;
+        Sucursal existente = buscarPorId(id);
+        existente.setNombre(nombre);
+        existente.setCiudad(ciudad);
+        return sucursalRepository.save(existente);
     }
 
     @Override
     public void cerrar(Long id) {
+        Sucursal existente = buscarPorId(id);
+        sucursalRepository.delete(existente);
     }
 }
